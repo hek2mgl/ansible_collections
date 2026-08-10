@@ -1,0 +1,6 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for keycloak_server
+#
+- ansible.builtin.debug:
+    msg: test

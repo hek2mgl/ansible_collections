@@ -1,0 +1,19 @@
+---
+- name: Create container instances
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Create containers from inventory
+      containers.podman.podman_container:
+        hostname: "{{ item }}"
+        name: "{{ item }}"
+        image: "{{ hostvars[item]['container_image'] }}"
+        command: "{{ hostvars[item]['container_command'] | default('sleep 1d') }}"
+        privileged: "{{ hostvars[item]['container_privileged'] | default(false) }}"
+        volumes: "{{ hostvars[item]['container_volumes'] | default(omit) }}"
+        capabilities: "{{ hostvars[item]['container_capabilities'] | default(omit) }}"
+        systemd: "{{ hostvars[item]['container_systemd'] | default(false) }}"
+        log_driver: "{{ hostvars[item]['container_log_driver'] | default('json-file') }}"
+        state: absent
+      register: result
+      loop: "{{ groups['all'] }}"

@@ -1,0 +1,11 @@
+---
+all:
+  children:
+    keycloak-server:
+      hosts:
+        keycloak1:
+          ansible_connection: containers.podman.podman
+          container_image: "localhost/molecule-debian-systemd:dev"
+          container_command: /usr/bin/systemd
+          container_systemd: true
+          container_privileged: false

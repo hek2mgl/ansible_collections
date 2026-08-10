@@ -1,0 +1,3 @@
+#!/bin/bash
+
+for mon in /sys/class/hwmon/* ; do echo "${mon} $(cat "${mon}"/name)" ; done
