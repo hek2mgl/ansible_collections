@@ -15,7 +15,6 @@ terminal_toolchain_packages:
   - jq
   - ioping
   - iotop
-  - libwww-dict-leo-org-perl
   - lsof
   - moreutils
   - netcat-openbsd
