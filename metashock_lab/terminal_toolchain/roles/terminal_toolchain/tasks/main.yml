@@ -3,11 +3,8 @@
 
 - name: Install OS packages
   ansible.builtin.package:
-    name: "{{ package_name }}"
-  # packages comes from the inventory / group_vars
-  loop: "{{ terminal_toolchain_packages }}"
-  loop_control:
-    loop_var: package_name
+    # packages comes from the inventory / group_vars
+    name: "{{ terminal_toolchain_packages }}"
   become: true
   tags:
     - terminal_toolchain_os_packages
@@ -37,6 +34,7 @@
   ansible.builtin.include_role:
     role: "{{ role_fqdn }}"
   vars:
+    virtualenvwrapper_user_id: "{{ terminal_toolchain_user_id }}"
     virtualenvwrapper_bashrc_path: "{{ terminal_toolchain_user_dir }}/.bashrc"
   loop:
     - metashock_lab.terminal_toolchain.virtualenvwrapper

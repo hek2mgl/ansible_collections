@@ -15,3 +15,4 @@
       export PROJECT_HOME=$HOME/Devel
       export VIRTUALENVWRAPPER_SCRIPT=/usr/share/virtualenvwrapper/virtualenvwrapper.sh
       source /usr/share/virtualenvwrapper/virtualenvwrapper_lazy.sh
+  become: "{{ virtualenvwrapper_user_id == 'root' }}"
