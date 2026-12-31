@@ -7,7 +7,7 @@
 
 - name: Ensure that bashrc is patched
   ansible.builtin.blockinfile:
-    path: "/home/{{ ansible_user_id }}/.bashrc"
+    path: "{{ virtualenvwrapper_bashrc_path }}"
     prepend_newline: true
     marker: '# {mark} PATCH: metashock_lab.terminal_toolchain.virtualenvwrapper'
     block: |-

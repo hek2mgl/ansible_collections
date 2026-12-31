@@ -36,6 +36,8 @@
 - name: include_role - virtualenvwrapper, wttr_in
   ansible.builtin.include_role:
     role: "{{ role_fqdn }}"
+  vars:
+    virtualenvwrapper_bashrc_path: "{{ terminal_toolchain_user_dir }}/.bashrc"
   loop:
     - metashock_lab.terminal_toolchain.virtualenvwrapper
     - metashock_lab.terminal_toolchain.wttr_in
@@ -44,7 +46,7 @@
 
 - name: Install helper scripts
   ansible.builtin.copy:
-    src: "{{ item }}"
+    src: "{{ script_name }}"
     dest: /usr/local/bin/
     owner: root
     group: root
@@ -53,3 +55,5 @@
   loop:
     - fix-whitespace
     - psearch
+  loop_control:
+    loop_var: script_name

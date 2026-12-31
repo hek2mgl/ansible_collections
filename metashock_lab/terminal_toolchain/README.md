@@ -18,3 +18,20 @@ terminal_toolchain_users:
 terminal_toolchain_git_user_name: username
 terminal_toolchain_git_user_email: username@organization.org
 ```
+
+## Test script
+
+
+```bash
+# First, in another terminal
+# podman run --rm -it --name anstest python:latest bash
+
+ansible-playbook \
+    -c podman \
+    -i anstest, \
+    -e target=anstest \
+    -e '{"terminal_toolchain_users": [{"user_name": "root", "home_dir": "/root"}]}' \
+    -e terminal_toolchain_git_user_name=root \
+    -e terminal_toolchain_git_user_email=foo@localhost \
+    metashock_lab.terminal_toolchain.terminal_toolchain
+```
